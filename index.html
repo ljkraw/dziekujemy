@@ -3,7 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Dziękujemy — GPT4Funds</title>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1591442812546453');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <style>
   body {
     margin: 0;
@@ -61,27 +79,49 @@
     const branch = (params.get("branch") || "").toLowerCase();
     const email = params.get("email") || "";
     const nip = params.get("nip") || "";
+    const nipDigits = nip.replace(/[^0-9]/g, "");
     const content = document.getElementById("content");
 
     function render(html) {
       content.innerHTML = html;
     }
 
-    if (branch === "report") {
+    if (branch === "paid") {
+      fbq('track', 'Purchase', { value: 249.00, currency: 'PLN' });
+      render(`
+        <h1>Płatność potwierdzona!</h1>
+        <p>Raport otrzymasz w ciągu 24 godzin roboczych — wyślemy go na e-mail. Faktura zostanie wysłana osobno.</p>
+        <p>Jeśli raport nie wskaże żadnego programu, do którego się kwalifikujesz (obecnie lub w najbliższym naborze) — zwrot 100%. A jeśli zdecydujesz się złożyć z nami wniosek, 249 zł zaliczamy na poczet wynagrodzenia.</p>
+      `);
+
+    } else if (branch === "report") {
       // Build the Stripe URL with prefilled email + NIP as client_reference_id, then forward.
       const stripeTarget = new URL(STRIPE_URL);
       if (email) stripeTarget.searchParams.set("prefilled_email", email);
-      if (nip) stripeTarget.searchParams.set("client_reference_id", nip);
-      render('<p class="loading">Przekierowujemy do płatności…</p>');
-      window.location.replace(stripeTarget.toString());
+      if (nipDigits) stripeTarget.searchParams.set("client_reference_id", nipDigits);
+      const stripeUrl = stripeTarget.toString();
+
+      fbq('track', 'Lead', { content_category: branch });
+
+      render(`
+        <p class="loading">Przekierowujemy do płatności…</p>
+        <a class="btn" href="${stripeUrl}">Zamawiam raport — 249 zł →</a>
+      `);
+
+      // Delay so the Lead event has time to fire before navigation.
+      setTimeout(function () {
+        window.location.replace(stripeUrl);
+      }, 600);
 
     } else if (branch === "partner") {
+      fbq('track', 'Lead', { content_category: branch });
       render(`
         <h1>Dziękujemy!</h1>
         <p>Pożyczka preferencyjna wymaga zabezpieczenia — sprawdzimy dla Ciebie alternatywy bez hipoteki i wrócimy z opcjami.</p>
       `);
 
     } else if (branch === "vip") {
+      fbq('track', 'Lead', { content_category: branch });
       render(`
         <h1>Dziękujemy!</h1>
         <p>Twój projekt kwalifikuje się do indywidualnej analizy. Oddzwaniamy w ciągu godziny.</p>

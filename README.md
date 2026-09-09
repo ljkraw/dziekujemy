@@ -5,9 +5,31 @@ Static page for the "Raport Finansowania" Tally form. Reads `branch`, `email`,
 setting) and:
 
 - `branch=report` → forwards to the Stripe Payment Link with `prefilled_email`
-  and `client_reference_id` (NIP) appended.
+  and `client_reference_id` (NIP, digits only) appended, after a 600ms delay
+  (to let the Meta Pixel `Lead` event fire) with a manual fallback button in
+  case the redirect is slow or blocked.
 - `branch=partner` / `branch=vip` → shows the matching short thank-you message.
+- `branch=paid` → shown after a successful Stripe payment (set as the Stripe
+  Payment Link's success URL). Fires the Meta Pixel `Purchase` event and
+  renders the paid confirmation, restating the guarantee.
 - anything else → generic thank-you fallback.
+
+## Meta Pixel tracking
+
+Pixel ID: `1591442812546453`. Base code (PageView) is loaded in `<head>` on
+every branch. Events fired:
+
+| Branch | Event | Params |
+|---|---|---|
+| `report` | `Lead` | `content_category: "report"` |
+| `partner` | `Lead` | `content_category: "partner"` |
+| `vip` | `Lead` | `content_category: "vip"` |
+| `paid` | `Purchase` | `value: 249.00, currency: "PLN"` |
+
+`paid` never also fires `Lead` — it's handled as its own branch before the
+`Lead` logic runs. The Meta dataset currently has restricted data-sharing
+applied, so `content_category` may be stripped server-side; it's sent anyway
+in case the category review clears later.
 
 ## Deploy on Vercel
 
@@ -40,6 +62,11 @@ using Tally's field picker to insert the `branch`, `email`, and `nip` values —
 ## Before going live
 
 - [ ] Confirm the Stripe link in `index.html` is correct and in live mode (not test mode)
-- [ ] Test all three branches by hitting the URL manually with `?branch=report`,
-      `?branch=partner`, `?branch=vip`
+- [ ] Test all branches by hitting the URL manually with `?branch=report`,
+      `?branch=partner`, `?branch=vip`, `?branch=paid`
 - [ ] Confirm HTTPS is active (Vercel does this by default)
+- [ ] Set the Stripe Payment Link's success URL to
+      `https://dziekujemy.gpt4funds.com/?branch=paid`
+- [ ] Verify `Lead` and `Purchase` appear in Meta Events Manager →
+      Testowanie zdarzeń
+- [ ] Verify `gpt4funds.com` as a domain in Meta Business Manager
