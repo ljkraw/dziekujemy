@@ -173,10 +173,10 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
     } else if (branch === "paid") {
       fbq('track', 'Purchase', { value: 299.00, currency: 'PLN' });
       render(`
-        <img src="/logo-biale.png" alt="GPT4Funds" width="180" style="display:block;margin:0 auto 28px;max-width:60%;height:auto">
         <h1>Płatność potwierdzona!</h1>
         <p>Jeśli nie widzisz od nas maila w skrzynce pocztowej — sprawdź folder spam. Faktura zostanie wysłana bezpośrednio do KSeF.</p>
         <p><b>Dziękujemy za zaufanie!</b></p>
+        <img src="/logo-biale.png" alt="GPT4Funds" width="150" style="display:block;margin:32px auto 0;max-width:50%;height:auto">
       `);
 
     } else if (branch === "report") {
