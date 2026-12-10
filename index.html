@@ -137,15 +137,15 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
     }
 
     // ---- v2 (Tally WJ5bjP): branch = calculated field "segment" (A / BC / D) ----
-    if (branch === "bc") {
-      fbq('track', 'Lead', { content_category: 'bc' });
+    if (branch === "bc" || branch === "a") {
+      // segment A dostaje ten sam raport (decyzja 10.12.2026); priorytet telefonu przez tag w ActiveCampaign
+      fbq('track', 'Lead', { content_category: branch });
       content.classList.add("wide");
       render(`
         <h1>Raport Finansowania dla Twojej firmy</h1>
         <p class="price">299 zł netto (367,77 zł brutto) · raport na e-mail od razu po płatności</p>
         <a class="btn" href="${stripeLink()}">Zamawiam raport — 299 zł netto →</a>
-        <p class="small" style="margin-top:24px">Jeśli w ciągu 30 dni złożysz z nami wniosek, 299 zł zaliczamy na poczet wynagrodzenia.</p>
-        <p class="price" style="margin-bottom:0">W raporcie (2 strony):</p>
+        <p class="price" style="margin:28px 0 0">W raporcie (2 strony):</p>
         <ul class="list">
           <li>werdykt: który instrument wybrać i dlaczego</li>
           <li>1–3 konkretne instrumenty (operator lub bank i nazwa produktu) dopasowane do celu, kwoty i województwa</li>
@@ -157,14 +157,8 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
           <img src="/przyklad-raport.jpg" alt="Przykładowy Raport Finansowania: werdykt, koszt, kwota, czas do decyzji i dopasowane instrumenty" width="640" height="760">
           <span>Zobacz cały przykładowy raport →</span>
         </a>
-        <a class="btn" href="${stripeLink()}">Zamawiam raport — 299 zł netto →</a>
-      `);
-
-    } else if (branch === "a") {
-      fbq('track', 'Lead', { content_category: 'a' });
-      render(`
-        <h1>Dziękujemy — oddzwonimy w ciągu 24 godzin</h1>
-        <p>Na podstawie Twoich odpowiedzi widzimy szybką ścieżkę finansowania. Doradca GPT4Funds zadzwoni w ciągu 24 godzin w dni robocze z konkretną propozycją.</p>
+        <p class="small" style="margin-top:24px">Jeśli w ciągu 30 dni złożysz z nami wniosek, 299 zł zaliczamy na poczet wynagrodzenia.</p>
+        <a class="btn" style="margin-top:8px" href="${stripeLink()}">Zamawiam raport — 299 zł netto →</a>
       `);
 
     } else if (branch === "d") {
@@ -179,7 +173,7 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
       fbq('track', 'Purchase', { value: 299.00, currency: 'PLN' });
       render(`
         <h1>Płatność potwierdzona!</h1>
-        <p>Jeśli za chwilę nie zobaczysz od nas maila w skrzynce — sprawdź folder spam. Faktura zostanie wysłana bezpośrednio do KSeF.</p>
+        <p>Jeśli nie widzisz od nas maila w skrzynce pocztowej — sprawdź folder spam. Faktura zostanie wysłana bezpośrednio do KSeF.</p>
         <p><b>Dziękujemy za zaufanie!</b></p>
       `);
 
