@@ -14,6 +14,20 @@ setting) and:
   renders the paid confirmation, restating the guarantee.
 - anything else → generic thank-you fallback.
 
+### v2 (Tally WJ5bjP, from Dec 2026)
+
+Tally redirect on completion: `?branch=<segment>&email=<email>&nip=<nip>`, where
+`segment` is the calculated field (A / BC / D). The form's own thank-you pages
+are bypassed.
+
+- `branch=bc` → paywall: price, what's in the report, button to Stripe with
+  `prefilled_email` and `client_reference_id` = NIP digits. No auto-redirect.
+- `branch=a` → "oddzwonimy w ciągu 24 godzin".
+- `branch=d` → "zestawienie w ciągu 2 dni roboczych".
+
+Each fires `Lead` with `content_category` a / bc / d. v1 branches below stay
+for the old form dWMzGK until it is switched off.
+
 ## Meta Pixel tracking
 
 Pixel ID: `1591442812546453`. Base code (PageView) is loaded in `<head>` on
@@ -24,7 +38,7 @@ every branch. Events fired:
 | `report` | `Lead` | `content_category: "report"` |
 | `partner` | `Lead` | `content_category: "partner"` |
 | `vip` | `Lead` | `content_category: "vip"` |
-| `paid` | `Purchase` | `value: 249.00, currency: "PLN"` |
+| `paid` | `Purchase` | `value: 299.00, currency: "PLN"` (netto) |
 
 `paid` never also fires `Lead` — it's handled as its own branch before the
 `Lead` logic runs. The Meta dataset currently has restricted data-sharing
