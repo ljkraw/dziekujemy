@@ -77,6 +77,28 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
   .list li {
     margin-bottom: 6px;
   }
+  .preview {
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,.35);
+  }
+  .preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .preview span {
+    display: block;
+    padding: 12px;
+    background: #FFCC00;
+    color: #0A1B44;
+    font-weight: 700;
+    font-size: 15px;
+  }
   .small {
     font-size: 14px;
   }
@@ -127,11 +149,17 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
         <p class="price" style="margin-bottom:0">W raporcie (2 strony):</p>
         <ul class="list">
           <li>werdykt: który instrument wybrać i dlaczego</li>
-          <li>1–3 konkretne instrumenty (operator lub bank i nazwa produktu) dopasowane do celu, kwoty i województwa — z oprocentowaniem, okresem, zabezpieczeniem i porównaniem raty oraz odsetek</li>
+          <li>1–3 konkretne instrumenty (operator lub bank i nazwa produktu) dopasowane do celu, kwoty i województwa — z oprocentowaniem, zabezpieczeniem i porównaniem raty oraz odsetek</li>
           <li>ocena kondycji finansowej z ostatnich sprawozdań (spółki z KRS) lub z Twoich deklaracji (JDG — oznaczone jako dane deklarowane)</li>
           <li>status naboru u operatora z datą ostatniego sprawdzenia</li>
           <li>następne kroki</li>
         </ul>
+        <p class="price" style="margin:28px 0 10px">Tak wygląda raport (przykład)</p>
+        <a href="/przyklad.html" target="_blank" rel="noopener" class="preview">
+          <img src="/przyklad-raport.jpg" alt="Przykładowy Raport Finansowania: werdykt, koszt, kwota, czas do decyzji i dopasowane instrumenty" width="640" height="760">
+          <span>Zobacz cały przykładowy raport →</span>
+        </a>
+        <a class="btn" href="${stripeLink()}">Zamawiam raport — 299 zł netto →</a>
       `);
 
     } else if (branch === "a") {
