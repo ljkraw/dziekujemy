@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
 
   <script>
     // ---- CONFIGURE BEFORE PUBLISHING ----
-    const STRIPE_URL = "https://buy.stripe.com/3cIdRa6umacBc8F9CN6oo0e"; // 249 zł Raport Finansowania payment link
+    const STRIPE_URL = "https://buy.stripe.com/3cIdRa6umacBc8F9CN6oo0e"; // Raport Finansowania payment link (v2: 299 zł netto / 367,77 brutto)
     // --------------------------------------
 
     const params = new URLSearchParams(window.location.search);
@@ -87,11 +87,11 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
     }
 
     if (branch === "paid") {
-      fbq('track', 'Purchase', { value: 249.00, currency: 'PLN' });
+      fbq('track', 'Purchase', { value: 299.00, currency: 'PLN' });
       render(`
         <h1>Płatność potwierdzona!</h1>
-        <p>Raport otrzymasz w ciągu 24 godzin roboczych — wyślemy go na e-mail. Faktura zostanie wysłana osobno.</p>
-        <p>Jeśli raport nie wskaże żadnego programu, do którego się kwalifikujesz (obecnie lub w najbliższym naborze) — zwrot 100%. A jeśli zdecydujesz się złożyć z nami wniosek, 249 zł zaliczamy na poczet wynagrodzenia.</p>
+        <p>Raport wysyłamy na e-mail podany w formularzu — dotrze w ciągu kilku minut. Jeśli go nie widzisz, sprawdź folder spam lub Oferty. Faktura zostanie wysłana osobno.</p>
+        <p>Następnego dnia roboczego skontaktuje się z Tobą doradca: bezpłatnie omówi wynik i potwierdzi aktualne warunki u operatora lub banku. Jeśli w ciągu 30 dni złożysz z nami wniosek, 299 zł zaliczamy na poczet wynagrodzenia.</p>
       `);
 
     } else if (branch === "report") {
@@ -105,7 +105,7 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
 
       render(`
         <p class="loading">Przekierowujemy do płatności…</p>
-        <a class="btn" href="${stripeUrl}">Zamawiam raport — 249 zł →</a>
+        <a class="btn" href="${stripeUrl}">Zamawiam raport — 299 zł netto →</a>
       `);
 
       // Delay so the Lead event has time to fire before navigation.

@@ -24,7 +24,7 @@ every branch. Events fired:
 | `report` | `Lead` | `content_category: "report"` |
 | `partner` | `Lead` | `content_category: "partner"` |
 | `vip` | `Lead` | `content_category: "vip"` |
-| `paid` | `Purchase` | `value: 249.00, currency: "PLN"` |
+| `paid` | `Purchase` | `value: 299.00, currency: "PLN"` (netto) |
 
 `paid` never also fires `Lead` — it's handled as its own branch before the
 `Lead` logic runs. The Meta dataset currently has restricted data-sharing
