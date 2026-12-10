@@ -144,7 +144,7 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
         <h1>Raport Finansowania dla Twojej firmy</h1>
         <p class="price">299 zł netto (367,77 zł brutto) · raport na e-mail od razu po płatności</p>
         <a class="btn" href="${stripeLink()}">Zamawiam raport — 299 zł netto →</a>
-        <p class="small" style="margin-top:24px">Raport wyślemy automatycznie na e-mail podany w formularzu, w ciągu kilku minut od płatności. Jeśli w ciągu 30 dni złożysz z nami wniosek, 299 zł zaliczamy na poczet wynagrodzenia.</p>
+        <p class="small" style="margin-top:24px">Jeśli w ciągu 30 dni złożysz z nami wniosek, 299 zł zaliczamy na poczet wynagrodzenia.</p>
         <p class="price" style="margin-bottom:0">W raporcie (2 strony):</p>
         <ul class="list">
           <li>werdykt: który instrument wybrać i dlaczego</li>
@@ -179,8 +179,8 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
       fbq('track', 'Purchase', { value: 299.00, currency: 'PLN' });
       render(`
         <h1>Płatność potwierdzona!</h1>
-        <p>Raport wysyłamy na e-mail podany w formularzu — dotrze w ciągu kilku minut. Jeśli go nie widzisz, sprawdź folder spam lub Oferty. Faktura zostanie wysłana osobno.</p>
-        <p>Jeśli w ciągu 30 dni złożysz z nami wniosek, 299 zł zaliczamy na poczet wynagrodzenia.</p>
+        <p>Jeśli za chwilę nie zobaczysz od nas maila w skrzynce — sprawdź folder spam. Faktura zostanie wysłana bezpośrednio do KSeF.</p>
+        <p><b>Dziękujemy za zaufanie!</b></p>
       `);
 
     } else if (branch === "report") {
