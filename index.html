@@ -281,10 +281,21 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
       `);
 
     } else if (branch === "d") {
+      // segment D = zaległości w ZUS / US bez układu (decyzja 11.12.2026): bez sprzedaży raportu
       fbq('track', 'Lead', { content_category: 'd' });
+      content.classList.add("wide");
       render(`
-        <h1>Dziękujemy za zgłoszenie</h1>
-        <p>W ciągu 2 dni roboczych wyślemy na Twój e-mail zestawienie opcji finansowania, które warto sprawdzić przy obecnym profilu firmy.</p>
+        <h1>Dziękujemy. Najpierw jedna sprawa do załatwienia</h1>
+        <p>Przy zaległościach w ZUS lub urzędzie skarbowym bez układu ratalnego banki i fundusze pożyczkowe odmawiają finansowania. Dlatego nie sprzedamy Ci dziś raportu: wskazałby to samo, a Ty zapłaciłbyś za nic.</p>
+        <p class="price" style="margin:28px 0 0">Co zrobić:</p>
+        <ol class="list">
+          <li>Złóż wniosek o układ ratalny w ZUS lub urzędzie skarbowym.</li>
+          <li>Po jego zawarciu wypełnij formularz ponownie. Wtedy pokażemy Ci konkretne instrumenty.</li>
+        </ol>
+        <p class="claim">Mówimy prawdę o pieniądzach, także wtedy, gdy na tym nie zarabiamy.</p>
+        <a href="https://www.gpt4funds.com/" title="GPT4Funds — strona główna" style="display:block;width:150px;max-width:50%;margin:32px auto 0">
+          <img src="/logo-biale.png" alt="GPT4Funds — strona główna" width="150" style="display:block;width:100%;height:auto">
+        </a>
       `);
 
     // ---- payment success + v1 branches (Tally dWMzGK) ----

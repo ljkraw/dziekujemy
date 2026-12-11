@@ -28,7 +28,9 @@ are bypassed.
   "Mówimy prawdę o pieniądzach" line. No mention of the free match. No
   auto-redirect. Segment A gets the same page; call priority is set by the
   ActiveCampaign tag, never promised on the page.
-- `branch=d` → "zestawienie w ciągu 2 dni roboczych".
+- `branch=d` → only ZUS/US arrears without a payment plan (decision 11.12.2026;
+  firms younger than 1 year now go to BC). Honest page: no report sale, next
+  step = układ ratalny, then fill the form again.
 
 Each fires `Lead` with `content_category` a / bc / d. v1 branches below stay
 for the old form dWMzGK until it is switched off.
