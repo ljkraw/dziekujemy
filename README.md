@@ -20,9 +20,14 @@ Tally redirect on completion: `?branch=<segment>&email=<email>&nip=<nip>`, where
 `segment` is the calculated field (A / BC / D). The form's own thank-you pages
 are bypassed.
 
-- `branch=bc` → paywall: price, what's in the report, button to Stripe with
-  `prefilled_email` and `client_reference_id` = NIP digits. No auto-redirect.
-- `branch=a` → "oddzwonimy w ciągu 24 godzin".
+- `branch=bc` and `branch=a` → sales page (decision 11.12.2026): "Twoje dane są
+  gotowe do analizy", two plans — Raport Finansowania 299 zł netto (featured,
+  button to Stripe with `prefilled_email` and `client_reference_id` = NIP
+  digits) and "Finansowanie pod klucz" od 2 490 zł + success fee od 2% (anchor,
+  tel: button, not Stripe) — then the sample report and the
+  "Mówimy prawdę o pieniądzach" line. No mention of the free match. No
+  auto-redirect. Segment A gets the same page; call priority is set by the
+  ActiveCampaign tag, never promised on the page.
 - `branch=d` → "zestawienie w ciągu 2 dni roboczych".
 
 Each fires `Lead` with `content_category` a / bc / d. v1 branches below stay
