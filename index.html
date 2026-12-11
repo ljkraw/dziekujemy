@@ -225,16 +225,21 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
       return t.toString();
     }
 
-    // ---- v2 (Tally WJ5bjP): branch = calculated field "segment" (A / BC / D) ----
-    if (branch === "bc" || branch === "a") {
-      // segment A dostaje ten sam raport (decyzja 10.12.2026); priorytet telefonu przez tag w ActiveCampaign
-      fbq('track', 'Lead', { content_category: branch });
+    // wspólna strona sprzedażowa dla segmentów A / BC / D (różni się akapitem wstępnym i listą "W raporcie")
+    const RAPORT_ITEMS_DEFAULT = [
+      "Werdykt: czy i ile możesz realnie pozyskać",
+      "1–3 konkretne instrumenty dla Twojej firmy i województwa",
+      "Ocena kondycji finansowej firmy na podstawie danych z rejestrów",
+      "Następne kroki w odpowiedniej kolejności"
+    ];
+
+    function renderPricing(intro, raportItems, showExample = true) {
       content.classList.add("pricing");
       const emailText = email ? `na <b>${escapeHtml(email)}</b>` : "na Twój e-mail";
       render(`
         <h1>Twoje dane są gotowe do analizy</h1>
         <p class="lead">Ostatni krok: opłać raport, a w kilka minut dostaniesz go ${emailText}.</p>
-
+        ${intro}
         <div class="plans">
           <div class="plan featured">
             <span class="tag">Polecany start</span>
@@ -242,10 +247,7 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
             <p class="amount">299 zł netto</p>
             <p class="amount-note">367,77 zł brutto</p>
             <ul class="list">
-              <li>Werdykt: czy i ile możesz realnie pozyskać</li>
-              <li>1–3 konkretne instrumenty dla Twojej firmy i województwa</li>
-              <li>Ocena kondycji finansowej firmy na podstawie danych z rejestrów</li>
-              <li>Następne kroki w odpowiedniej kolejności</li>
+              ${raportItems.map(i => `<li>${i}</li>`).join("\n              ")}
             </ul>
             <p class="note">Raport (2 strony) przyjdzie mailem kilka minut po płatności.</p>
             <p class="note"><b>299 zł zaliczamy na poczet wniosku zleconego w ciągu 30 dni.</b></p>
@@ -271,32 +273,35 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
           </div>
         </div>
 
-        <p class="price" style="margin:36px 0 10px">Tak wygląda raport (przykład)</p>
+        ${showExample ? `<p class="price" style="margin:36px 0 10px">Tak wygląda raport (przykład)</p>
         <a href="/przyklad.html" target="_blank" rel="noopener" class="preview" style="max-width:480px">
           <img src="/przyklad-raport.jpg" alt="Przykładowy Raport Finansowania: werdykt, koszt, kwota, czas do decyzji i dopasowane instrumenty" width="640" height="760">
           <span>Zobacz cały przykładowy raport →</span>
-        </a>
+        </a>` : ""}
 
         <p class="claim">Mówimy prawdę o pieniądzach. Jeśli finansowanie nie ma dla Twojej firmy sensu, raport powie to wprost.</p>
       `);
+    }
+
+    // ---- v2 (Tally WJ5bjP): branch = calculated field "segment" (A / BC / D) ----
+    if (branch === "bc" || branch === "a") {
+      // segment A dostaje ten sam raport (decyzja 10.12.2026); priorytet telefonu przez tag w ActiveCampaign
+      fbq('track', 'Lead', { content_category: branch });
+      renderPricing("", RAPORT_ITEMS_DEFAULT);
 
     } else if (branch === "d") {
-      // segment D = zaległości w ZUS / US bez układu (decyzja 11.12.2026): bez sprzedaży raportu
+      // segment D = zaległości w ZUS / US bez układu: ta sama strona co bc, inny akapit i lista w raporcie (decyzja 11.12.2026)
       fbq('track', 'Lead', { content_category: 'd' });
-      content.classList.add("wide");
-      render(`
-        <h1>Dziękujemy. Najpierw jedna sprawa do załatwienia</h1>
-        <p>Przy zaległościach w ZUS lub urzędzie skarbowym bez układu ratalnego banki i fundusze pożyczkowe odmawiają finansowania. Dlatego nie sprzedamy Ci dziś raportu: wskazałby to samo, a Ty zapłaciłbyś za nic.</p>
-        <p class="price" style="margin:28px 0 0">Co zrobić:</p>
-        <ol class="list">
-          <li>Złóż wniosek o układ ratalny w ZUS lub urzędzie skarbowym.</li>
-          <li>Po jego zawarciu wypełnij formularz ponownie. Wtedy pokażemy Ci konkretne instrumenty.</li>
-        </ol>
-        <p class="claim">Mówimy prawdę o pieniądzach, także wtedy, gdy na tym nie zarabiamy.</p>
-        <a href="https://www.gpt4funds.com/" title="GPT4Funds — strona główna" style="display:block;width:150px;max-width:50%;margin:32px auto 0">
-          <img src="/logo-biale.png" alt="GPT4Funds — strona główna" width="150" style="display:block;width:100%;height:auto">
-        </a>
-      `);
+      renderPricing(
+        `<p class="lead" style="margin-top:16px">Zaległości w ZUS lub urzędzie skarbowym nie zamykają wszystkich drzwi. Banki i pożyczki publiczne wymagają zaświadczenia o niezaleganiu, ale część firm pozabankowych finansuje także firmy z zaległościami. W raporcie pokażemy, które z nich pasują do Twojego celu i kwoty, ile to kosztuje i jak równolegle wrócić do tańszego finansowania przez układ ratalny.</p>`,
+        [
+          "Instytucje, które według naszej bazy akceptują zaległości w ZUS/US",
+          "Koszt finansowania podany wprost",
+          "Werdykt: czy to finansowanie ma sens przy Twojej inwestycji",
+          "Kolejne kroki, w tym układ ratalny"
+        ],
+        false // bez przykładowego raportu: pokazuje pożyczkę publiczną, której firma z zaległościami nie dostanie
+      );
 
     // ---- payment success + v1 branches (Tally dWMzGK) ----
     } else if (branch === "paid") {
