@@ -209,6 +209,18 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
     const branch = (params.get("branch") || "").toLowerCase();
     const email = params.get("email") || "";
     const nip = params.get("nip") || "";
+
+    // Jedno zdarzenie na zgłoszenie / płatność: odświeżenie strony, powrót ze Stripe
+    // albo ponowne otwarcie linku nie wysyła drugiego Lead/Purchase (decyzja 16.12.2026).
+    function trackOnce(ev, data, id) {
+      var key = "px_" + ev + "_" + id;
+      try {
+        if (localStorage.getItem(key)) return;
+        localStorage.setItem(key, String(Date.now()));
+      } catch (e) {}
+      fbq('track', ev, data, { eventID: ev + "_" + id });
+    }
+    const leadId = branch + "_" + (nip || email || new Date().toISOString().slice(0, 10));
     const nipDigits = nip.replace(/[^0-9]/g, "");
     const content = document.getElementById("content");
 
@@ -290,12 +302,12 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
     // ---- v2 (Tally WJ5bjP): branch = calculated field "segment" (A / BC / D) ----
     if (branch === "bc" || branch === "a") {
       // segment A dostaje ten sam raport (decyzja 10.12.2026); priorytet telefonu przez tag w ActiveCampaign
-      fbq('track', 'Lead', { content_category: branch });
+      trackOnce('Lead', { content_category: branch }, leadId);
       renderPricing("", RAPORT_ITEMS_DEFAULT);
 
     } else if (branch === "d") {
       // segment D = zaległości w ZUS / US bez układu: ta sama strona co bc, inny akapit i lista w raporcie (decyzja 11.12.2026)
-      fbq('track', 'Lead', { content_category: 'd' });
+      trackOnce('Lead', { content_category: 'd' }, leadId);
       renderPricing(
         `<p class="lead" style="margin-top:16px">Zaległości w ZUS lub urzędzie skarbowym nie zamykają wszystkich drzwi. Banki i pożyczki publiczne wymagają zaświadczenia o niezaleganiu, ale część firm pozabankowych finansuje także firmy z zaległościami. W raporcie pokażemy, które z nich pasują do Twojego celu i kwoty, ile to kosztuje i jak równolegle wrócić do tańszego finansowania przez układ ratalny.</p>`,
         [
@@ -309,7 +321,8 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
 
     // ---- payment success + v1 branches (Tally dWMzGK) ----
     } else if (branch === "paid") {
-      fbq('track', 'Purchase', { value: 299.00, currency: 'PLN' });
+      // session_id pojawi się, jeśli link Stripe przekierowuje na ?branch=paid&session_id={CHECKOUT_SESSION_ID}
+      trackOnce('Purchase', { value: 299.00, currency: 'PLN' }, params.get("session_id") || new Date().toISOString().slice(0, 13));
       render(`
         <h1>Płatność potwierdzona!</h1>
         <p>Jeśli nie widzisz od nas maila w skrzynce pocztowej — sprawdź folder spam. Faktura zostanie wysłana bezpośrednio do KSeF.</p>
