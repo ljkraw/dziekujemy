@@ -183,6 +183,8 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
     color: #fff;
     border: 1px solid rgba(255,255,255,.5);
   }
+  .plan .btn-wrap .btn + .btn { margin-top: 10px; }
+  .btn.wa { border-color: #25D366; }
   .claim {
     margin-top: 28px;
     font-style: italic;
@@ -268,8 +270,10 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
             </ul>
             <p class="note">Success fee płacisz tylko wtedy, gdy finansowanie zostanie przyznane.</p>
             <div class="btn-wrap">
-              <a class="btn ghost" href="tel:+48500175195">Zapytaj o wycenę: 500&nbsp;175&nbsp;195</a>
+              <a class="btn ghost" href="tel:+48500175195" onclick="fbq('track','Contact',{content_category:'tel'})">Zadzwoń: 500&nbsp;175&nbsp;195</a>
+              <a class="btn ghost wa" href="https://wa.me/48500175195?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99%20finansowania%20pod%20klucz." target="_blank" rel="noopener" onclick="fbq('track','Contact',{content_category:'whatsapp'})">Napisz na WhatsApp</a>
             </div>
+            <p class="note" style="text-align:center">Wycena bezpłatna. Na WhatsApp odpiszemy także po godzinach.</p>
           </div>
         </div>
 
