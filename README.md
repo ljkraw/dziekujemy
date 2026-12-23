@@ -23,7 +23,7 @@ are bypassed.
 - `branch=bc` and `branch=a` → sales page (decision 11.12.2026): "Twoje dane są
   gotowe do analizy", two plans — Raport Finansowania 299 zł netto (featured,
   button to Stripe with `prefilled_email` and `client_reference_id` = NIP
-  digits) and "Finansowanie pod klucz" od 2 490 zł + success fee od 2% (anchor,
+  digits) and "Finansowanie pod klucz" od 1 900 zł netto na start, credited toward the success fee (GPT4F_CENNIK, 22.12.2026; anchor,
   tel: button, not Stripe) — then the sample report and the
   "Mówimy prawdę o pieniądzach" line. No mention of the free match. No
   auto-redirect. Segment A gets the same page; call priority is set by the
