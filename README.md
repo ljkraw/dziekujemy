@@ -21,7 +21,7 @@ Tally redirect on completion: `?branch=<segment>&email=<email>&nip=<nip>`, where
 are bypassed.
 
 - `branch=bc` and `branch=a` → sales page (decision 11.12.2026): "Twoje dane są
-  gotowe do analizy", two plans — Raport Finansowania 299 zł netto (featured,
+  gotowe do analizy", two plans — Raport Finansowania 299 zł z VAT (featured,
   button to Stripe with `prefilled_email` and `client_reference_id` = NIP
   digits) and "Finansowanie pod klucz" od 1 900 zł netto na start, credited toward the success fee (GPT4F_CENNIK, 22.12.2026; anchor,
   tel: button, not Stripe) — then the sample report and the
@@ -45,7 +45,7 @@ every branch. Events fired:
 | `report` | `Lead` | `content_category: "report"` |
 | `partner` | `Lead` | `content_category: "partner"` |
 | `vip` | `Lead` | `content_category: "vip"` |
-| `paid` | `Purchase` | `value: 299.00, currency: "PLN"` (netto) |
+| `paid` | `Purchase` | `value: 243.09, currency: "PLN"` (netto; 299 zł brutto) |
 
 `paid` never also fires `Lead` — it's handled as its own branch before the
 `Lead` logic runs. The Meta dataset currently has restricted data-sharing
