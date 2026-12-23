@@ -202,7 +202,7 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
 
   <script>
     // ---- CONFIGURE BEFORE PUBLISHING ----
-    const STRIPE_URL = "https://buy.stripe.com/28EcN63ia2K9b4BaGR6oo0f"; // Raport Finansowania payment link (v2: 299 zł netto / 367,77 brutto)
+    const STRIPE_URL = "https://buy.stripe.com/9B600kdWOesRgoVaGR6oo0g"; // Raport Finansowania: 299 zł brutto, VAT wliczony (od 23.12.2026)
     // --------------------------------------
 
     const params = new URLSearchParams(window.location.search);
@@ -258,13 +258,13 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
           <div class="plan featured">
             <span class="tag">Polecany start</span>
             <h2>Raport Finansowania</h2>
-            <p class="amount">299 zł netto</p>
-            <p class="amount-note">367,77 zł brutto</p>
+            <p class="amount">299 zł z VAT</p>
+            <p class="amount-note">243,09 zł netto · faktura VAT</p>
             <ul class="list">
               ${raportItems.map(i => `<li>${i}</li>`).join("\n              ")}
             </ul>
             <p class="note">Raport (2 strony) przyjdzie mailem kilka minut po płatności.</p>
-            <p class="note"><b>299 zł zaliczamy na poczet wniosku zleconego w ciągu 30 dni.</b></p>
+            <p class="note"><b>Cenę raportu zaliczamy na poczet wniosku zleconego w ciągu 30 dni.</b></p>
             <div class="btn-wrap">
               <a class="btn" href="${stripeLink()}">Zamawiam raport →</a>
             </div>
@@ -322,7 +322,7 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
     // ---- payment success + v1 branches (Tally dWMzGK) ----
     } else if (branch === "paid") {
       // session_id pojawi się, jeśli link Stripe przekierowuje na ?branch=paid&session_id={CHECKOUT_SESSION_ID}
-      trackOnce('Purchase', { value: 299.00, currency: 'PLN' }, params.get("session_id") || new Date().toISOString().slice(0, 13));
+      trackOnce('Purchase', { value: 243.09, currency: 'PLN' }, params.get("session_id") || new Date().toISOString().slice(0, 13));
       render(`
         <h1>Płatność potwierdzona!</h1>
         <p>Jeśli nie widzisz od nas maila w skrzynce pocztowej — sprawdź folder spam. Faktura zostanie wysłana bezpośrednio do KSeF.</p>
@@ -340,7 +340,7 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
 
       render(`
         <p class="loading">Przekierowujemy do płatności…</p>
-        <a class="btn" href="${stripeUrl}">Zamawiam raport — 299 zł netto →</a>
+        <a class="btn" href="${stripeUrl}">Zamawiam raport — 299 zł z VAT →</a>
       `);
 
       // Delay so the Lead event has time to fire before navigation.
