@@ -32,7 +32,20 @@ are bypassed.
   firms younger than 1 year now go to BC). Honest page: no report sale, next
   step = układ ratalny, then fill the form again.
 
-Each fires `Lead` with `content_category` a / bc / d. v1 branches below stay
+- `branch=free` → free-report test (GPT-222). Tally redirect:
+  `?branch=free&segment={{segment}}&pm={{przychod_max}}&email=…&nip=…`.
+  "Twój bezpłatny raport jest w drodze": spam / Oferty hint, three bullets about
+  the report, contact. No price, no Stripe button (the paid report is offered
+  only in the e-mail). The phone number and the call button show only when
+  `Number(pm) > 500000` **and** `segment` is not `D` (case-insensitive);
+  `pm` is Tally's `przychod_max` (0, 500000, 2000000, 4000000, 10000000,
+  1000000000); a missing or invalid `pm` means no phone, WhatsApp only.
+  Fires `Lead` with `content_category: "free"` (once per NIP/e-mail, `trackOnce`)
+  and `Contact` (`tel` / `whatsapp`) on clicks, like the sales page. The current
+  flow (Tally WJ5bjP → bc / a / d sales page → Stripe) is untouched and runs in
+  parallel as the control version of the test.
+
+Each fires `Lead` with `content_category` a / bc / d / free. v1 branches below stay
 for the old form dWMzGK until it is switched off.
 
 ## Meta Pixel tracking
@@ -42,6 +55,8 @@ every branch. Events fired:
 
 | Branch | Event | Params |
 |---|---|---|
+| `free` | `Lead` | `content_category: "free"` |
+| `free` (click) | `Contact` | `content_category: "tel"` / `"whatsapp"` |
 | `report` | `Lead` | `content_category: "report"` |
 | `partner` | `Lead` | `content_category: "partner"` |
 | `vip` | `Lead` | `content_category: "vip"` |
