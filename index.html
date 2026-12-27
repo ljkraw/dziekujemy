@@ -193,6 +193,39 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
   @media (max-width: 680px) {
     .plans { grid-template-columns: 1fr; }
   }
+
+  /* gałąź free (bezpłatny raport): jasny ekran z granatowym nagłówkiem, jak ramki 4a / 4b */
+  body.free {
+    display: block;
+    padding: 0;
+    background: #fff;
+    color: #1D2433;
+  }
+  .free-card { width: 100%; }
+  .free-head { background: #0A1B44; padding: 32px 24px 28px; }
+  .free-in { max-width: 480px; margin: 0 auto; }
+  .free-brand {
+    font-size: 12px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: #FFCC00;
+  }
+  .free-head h1 { margin: 12px 0 0; font-size: 28px; line-height: 1.2; color: #fff; }
+  .free-head p { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #C9D0E6; }
+  .free-body { padding: 24px; }
+  .free-body .free-in { display: flex; flex-direction: column; gap: 24px; text-align: left; }
+  .free-tip {
+    background: #FFF7D6; border-radius: 10px; padding: 14px 16px;
+    font-size: 14px; line-height: 1.5; color: #1D2433; margin: 0;
+  }
+  .free-body h2 { margin: 0; font-size: 17px; color: #0A1B44; }
+  .free-body ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: #1D2433; }
+  .free-contact { display: flex; flex-direction: column; gap: 10px; }
+  .free-btn {
+    display: block; padding: 15px 16px; text-align: center; font-size: 15px; font-weight: 800;
+    border-radius: 8px; text-decoration: none; border: 2px solid transparent;
+  }
+  .free-btn.primary { background: #FFCC00; color: #0A1B44; }
+  .free-btn.outline { background: #fff; color: #0A1B44; border-color: #0A1B44; }
+  .free-note { margin: 0; font-size: 13px; line-height: 1.5; color: #5B6478; }
 </style>
 </head>
 <body>
@@ -318,6 +351,53 @@ src="https://www.facebook.com/tr?id=1591442812546453&ev=PageView&noscript=1"
         ],
         false // bez przykładowego raportu: pokazuje pożyczkę publiczną, której firma z zaległościami nie dostanie
       );
+
+    // ---- bezpłatny raport (freemium, GPT-222): Tally ?branch=free&segment=..&pm=..&email=..&nip=.. ----
+    } else if (branch === "free") {
+      // bez ceny i bez przycisku Stripe: pełny raport jest oferowany dopiero w mailu
+      trackOnce('Lead', { content_category: 'free' }, leadId);
+      // telefon: przychód (górna granica przedziału z Tally) powyżej 500 tys. zł i segment inny niż D;
+      // brak lub błędne pm = bez telefonu
+      const pm = Number(params.get("pm"));
+      const segment = (params.get("segment") || "").trim().toUpperCase();
+      const showPhone = pm > 500000 && segment !== "D";
+      const waText = "Dzień dobry, piszę po wypełnieniu formularza GPT4Funds. Proszę o kontakt w sprawie finansowania firmy.";
+      const waHref = "https://wa.me/48500175195?text=" + encodeURIComponent(waText);
+      const waAttrs = `href="${waHref}" target="_blank" rel="noopener" onclick="fbq('track','Contact',{content_category:'whatsapp'})"`;
+      const sentTo = email ? `na adres <b>${escapeHtml(email)}</b>` : "na podany adres e-mail";
+      const contact = showPhone ? `
+        <div class="free-contact">
+          <h2>Wolisz od razu porozmawiać?</h2>
+          <a class="free-btn primary" href="tel:+48500175195" onclick="fbq('track','Contact',{content_category:'tel'})">Porozmawiaj z doradcą: 500&nbsp;175&nbsp;195</a>
+          <a class="free-btn outline" ${waAttrs}>Skontaktuj się przez WhatsApp</a>
+          <p class="free-note">Na WhatsApp możesz napisać o każdej porze. Treść wiadomości jest już gotowa.</p>
+        </div>` : `
+        <div class="free-contact">
+          <h2>Masz pytanie? Napisz do nas</h2>
+          <a class="free-btn primary" ${waAttrs}>Skontaktuj się przez WhatsApp</a>
+          <p class="free-note">Na WhatsApp możesz napisać o każdej porze. Treść wiadomości jest już gotowa.</p>
+        </div>`;
+      document.body.classList.add("free");
+      content.className = "free-card";
+      render(`
+        <div class="free-head"><div class="free-in">
+          <div class="free-brand">GPT4Funds</div>
+          <h1>Twój bezpłatny raport jest w drodze</h1>
+          <p>Sprawdzamy Twoją firmę w naszej bazie. Raport przyjdzie ${sentTo} w ciągu kilku minut.</p>
+        </div></div>
+        <div class="free-body"><div class="free-in">
+          <p class="free-tip"><b>Nie widzisz maila?</b> Zajrzyj do spamu i zakładki Oferty. Nadawca: GPT4Funds.</p>
+          <div>
+            <h2>Co znajdziesz w raporcie</h2>
+            <ul>
+              <li>czy pożyczka unijna jest dziś dostępna dla Twojej firmy</li>
+              <li>jakie rodzaje finansowania do niej pasują</li>
+              <li>ile kosztują w skali roku</li>
+            </ul>
+          </div>
+          ${contact}
+        </div></div>
+      `);
 
     // ---- payment success + v1 branches (Tally dWMzGK) ----
     } else if (branch === "paid") {
